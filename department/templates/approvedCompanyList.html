@@ -1,0 +1,117 @@
+{% include "header.html" %}
+  <!-- Content Wrapper. Contains page content -->
+  <div class="content-wrapper">
+    <!-- Content Header (Page header) -->
+    <section class="content-header">
+      <div class="container-fluid">
+        <div class="row mb-2">
+          <div class="col-sm-6">
+            <h1>Approved Company</h1>
+          </div>
+          <div class="col-sm-6">
+            <ol class="breadcrumb float-sm-right">
+              <li class="breadcrumb-item"><a href="/department/index">Home</a></li>
+              <li class="breadcrumb-item active">Company</li>
+            </ol>
+          </div>
+        </div>
+      </div><!-- /.container-fluid -->
+    </section>
+
+    <!-- Main content -->
+    <section class="content">
+      <div class="container-fluid">
+        <div class="row">
+          <div class="col-12">
+            <div class="card">
+              <div class="card-header">
+                  <h3 class="card-title m-0">Approved Company List</h3>
+                </div>
+              <!-- /.card-header -->
+              <div class="card-body">
+                <table id="example1" class="table table-bordered table-striped">
+                  <thead>
+                  <tr>
+                    <th>Sr. No.</th>
+                    <th>Company Name</th>
+                    <th>Owner Name</th>
+                    <th>Website</th>
+                    <th>Address</th>
+                    <th>Email Address</th>
+                    <th>Contact Number</th>
+                    <th>Action</th>
+                  </tr>
+                  </thead>
+                  <tbody>
+                    {% for company in approvedCompanies %}
+                    <tr>
+                      <td>{{ loop.index }}</td>
+                      <td>{{ company.companyName }}</td>
+                      <td>{{ company.ownerName }}</td>
+                      <td><a href="{{ company.companyWebsite }}" target="_blank">Website</a></td>
+                      <td>{{ company.companyAddress }}</td>
+                      <td>{{ company.emailAddress }}</td>
+                      <td>{{ company.contactNumber }}</td>
+                      <td>
+                          <button type="button" class="btn btn-danger btn-sm" data-toggle="modal" data-target="#rejectCompany{{ company.id }}">
+                          <i class="fas fa-thumbs-down"></i>
+                        </button>
+                      </td>
+                    </tr>
+
+                    <div class="modal fade" id="rejectCompany{{ company.id }}">
+                    <div class="modal-dialog">
+                      <div class="modal-content">
+                        <div class="modal-header">
+                          <h4 class="modal-title">Company Reject</h4>
+                          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">×</span>
+                          </button>
+                        </div>
+                        <form method="POST" action="/department/companyReject">
+                        <div class="modal-body">
+                          
+                              <textarea class="form-control" rows="5" placeholder="Enter Company Rejection Reason" name="reason" required></textarea>
+                              <input type="hidden" name="company_id" value="{{ company.id }}">
+                          
+                        </div>
+                        <div class="modal-footer justify-content-between">
+                          <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                          <button type="submit" name="submit" class="btn btn-primary">Submit</button>
+                        </div>
+                        </form>
+                      </div>
+                      <!-- /.modal-content -->
+                    </div>
+                    <!-- /.modal-dialog -->
+                  </div>
+                  
+                    {% endfor %}
+                  </tbody>
+                  <tfoot>
+                  <tr>
+                    <th>Sr. No.</th>
+                    <th>Company Name</th>
+                    <th>Owner Name</th>
+                    <th>Website</th>
+                    <th>Address</th>
+                    <th>Email Address</th>
+                    <th>Contact Number</th>
+                    <th>Action</th>
+                  </tr>
+                  </tfoot>
+                </table>
+              </div>
+              <!-- /.card-body -->
+            </div>
+            <!-- /.card -->
+          </div>
+          <!-- /.col -->
+        </div>
+        <!-- /.row -->
+      </div>
+      <!-- /.container-fluid -->
+    </section>
+    <!-- /.content -->
+  </div>
+  {% include "footer.html" %}

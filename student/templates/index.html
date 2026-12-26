@@ -1,0 +1,127 @@
+{% include "header.html" %}
+
+  <!-- Content Wrapper. Contains page content -->
+  <div class="content-wrapper">
+    <!-- Content Header (Page header) -->
+    <div class="content-header">
+      <div class="container-fluid">
+        <div class="row mb-2">
+          <div class="col-sm-6">
+            <h1 class="m-0">Dashboard</h1>
+          </div><!-- /.col -->
+          <div class="col-sm-6">
+          </div><!-- /.col -->
+        </div><!-- /.row -->
+      </div><!-- /.container-fluid -->
+    </div>
+    <!-- /.content-header -->
+
+    <!-- Main content -->
+    <section class="content">
+      <div class="container-fluid">
+        <!-- /.row -->
+        <!-- Main row -->
+        <div class="row">
+          <div class="col-lg-3 col-6">
+            <!-- small box -->
+            <div class="small-box bg-success">
+              <div class="inner">
+                <h3>{{ total_approved_companies }}</h3>
+                <p>Company</p>
+              </div>
+              <div class="icon">
+                <i class="fas fa-check-circle"></i>
+              </div>
+              <a href="/student/approvedCompanyList" class="small-box-footer">More info <i class="fas fa-arrow-circle-right"></i></a>
+            </div>
+          </div>
+        </div>
+        
+        <div class="row mt-3">
+        <div class="col-md-3"></div>
+        <!-- /.col -->
+        <div class="col-md-6">
+          {% if registeredStatus is none %}
+          <div class="card card-danger card-outline">
+            <div class="card-header">
+              <h3 class="card-title">Allocation for an Internship</h3>
+              <!-- /.card-tools -->
+            </div>
+            <!-- /.card-header -->
+            <div class="card-body">
+              <p>You have not registered yet. Do your registration here. <a href="/student/approvedDomainList">Register</a></p>
+            </div>
+            <!-- /.card-body -->
+          </div>
+          {% else %}
+
+          <div class="card card-primary card-outline">
+            <div class="card-header">
+              <h3 class="card-title">Allocation for an Internship</h3>
+              <!-- /.card-tools -->
+            </div>
+            <!-- /.card-header -->
+            <div class="card-body p-0">
+              <div class="table-responsive mailbox-messages">
+                <table class="table table-hover">
+                  <tbody>
+                      <tr>
+                        <td class="mailbox-name"><b>Company Name</b></td>
+                        <td class="mailbox-subject">{{ registeredStatus.companyName }}</td>
+                      </tr>
+                      
+                      <tr>
+                        <td class="mailbox-name"><b>Domain Name</b></td>
+                        <td class="mailbox-subject">{{ registeredStatus.domainName }}</td>
+                      </tr>
+                      
+                      <tr>
+                        <td class="mailbox-name"><b>Fees</b></td>
+                        <td class="mailbox-subject">Rs. {{ registeredStatus.fees }}</td>
+                      </tr>
+                      
+                      <tr>
+                        <td class="mailbox-name"><b>Owner Name</b></td>
+                        <td class="mailbox-subject">{{ registeredStatus.ownerName }}</td>
+                      </tr>
+                      
+                      <tr>
+                        <td class="mailbox-name"><b>Contact Number</b></td>
+                        <td class="mailbox-subject">{{ registeredStatus.contactNumber }}</td>
+                      </tr>
+                      
+                      <tr>
+                        <td class="mailbox-name"><b>Website</b></td>
+                        <td class="mailbox-subject"><a href="{{ registeredStatus.companyWebsite }}" target="_blank">Website</a></td>
+                      </tr>
+                      
+                      <tr>
+                        <td class="mailbox-name"><b>Address</b></td>
+                        <td class="mailbox-subject">{{ registeredStatus.companyAddress }}</td>
+                      </tr>
+                  
+                  </tbody>
+                </table>
+                <!-- /.table -->
+              </div>
+              <!-- /.mail-box-messages -->
+            </div>
+            <!-- /.card-body -->
+          </div>    
+          {% endif %}    
+          
+          
+          <!-- /.card -->
+        </div>
+        
+        <div class="col-md-3"></div>
+        <!-- /.col -->
+      </div>
+      
+      
+      </div><!-- /.container-fluid -->
+    </section>
+    <!-- /.content -->
+  </div>
+  <!-- /.content-wrapper -->
+  {% include "footer.html" %}

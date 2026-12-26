@@ -1,0 +1,265 @@
+{% include "header.html" %}
+
+  <!-- Content Wrapper. Contains page content -->
+  <div class="content-wrapper">
+    <!-- Content Header (Page header) -->
+    <section class="content-header">
+      <div class="container-fluid">
+        <div class="row mb-2">
+          <div class="col-sm-6">
+            <h1>Domain</h1>
+          </div>
+          <div class="col-sm-6">
+            <ol class="breadcrumb float-sm-right">
+              <li class="breadcrumb-item"><a href="/student/index">Home</a></li>
+              <li class="breadcrumb-item active">Domain</li>
+            </ol>
+          </div>
+        </div>
+      </div><!-- /.container-fluid -->
+    </section>
+
+    <!-- Main content -->
+    <section class="content">
+      <div class="container-fluid">
+        <div class="row">
+          <div class="col-12">
+            <div class="card">
+              <div class="card-header">
+                  <h3 class="card-title m-0">Domain List</h3>
+                </div>
+              <!-- /.card-header -->
+              <div class="card-body">
+                  <!-- Note added here -->
+                    <div class="alert alert-warning alert-dismissible">
+                      <i class="fas fa-exclamation-triangle"></i>
+                      <strong>Note:</strong> Once you register for a domain and company, you will NOT be able to change your selection later. Please choose carefully.
+                    </div>
+                    <!-- Table -->
+                    
+                <div class="card card-primary">
+                  <div class="card-header">
+                    <h3 class="card-title">Filter by Company Name or Domain Name</h3>
+                  </div>
+                  <!-- /.card-header -->
+                  <div class="card-body">
+                    <form action="/student/approvedDomainList" method="GET">
+                      <div class="row">
+                        <div class="col-sm-5">
+                          <!-- select -->
+                          <div class="form-group">
+                            <label>Company Name</label>
+                            <select class="form-control" name="companyName">
+                              <option value="">Select Company Name</option>
+                              {% for company in approved_companies %}
+                                <option value="{{ company.id }}" {% if request.args.get('companyName') == company.id|string %}selected{% endif %}>{{ company.companyName }}</option>
+                              {% endfor %}
+                            </select>
+                          </div>
+                        </div>
+                        <div class="col-sm-5">
+                          <div class="form-group">
+                            <label>Domain Name</label>
+                            <select class="form-control" name="domainName">
+                              <option value="">Select Domain Name</option>
+                              {% for domain in approved_domains %}
+                                <option value="{{ domain.id }}" {% if request.args.get('domainName') == domain.id|string %}selected{% endif %}>{{ domain.domainName }}</option>
+                              {% endfor %}                              
+                            </select>
+                          </div>
+                        </div>
+                        <div class="col-sm-2 d-flex align-items-end">
+                          <div class="form-group w-100">
+                            <button type="submit" name="submit" class="btn btn-primary">Search</button>
+                          </div>
+                        </div>
+                      </div>
+                    </form>
+              </div>
+              <!-- /.card-body -->
+            </div>
+                <table id="example1" class="table table-bordered table-striped">
+                  <thead>
+                  <tr>
+                    <th>Sr. No.</th>
+                    <th>Company Name</th>
+                    <th>Domain Name</th>
+                    <th>Fees</th>
+                    <th>Syllabus</th>
+                    <th>Action</th>
+                  </tr>
+                  </thead>
+                  <tbody>
+                  {% for all_domain_company in all_companies_with_domains %}
+                  <tr>
+                    <td>{{ loop.index }}</td>
+                    <td>{{ all_domain_company.companyName }}</td>
+                    <td>{{ all_domain_company.domainName }}</td>
+                    <td>Rs. {{ all_domain_company.fees }}</td>
+                    <td>
+                      {% if all_domain_company.syllabus %}
+                        <a href="{{ url_for('download_syllabus', filename=all_domain_company.syllabus) }}" class="btn btn-primary btn-sm" download>Download</a>
+                      {% else %}
+                        No Syllabus
+                      {% endif %}
+                    </td>
+                    <td>
+                      {% if registeredStatus is none %}
+                        <button type="button" class="btn btn-primary btn-sm" data-toggle="modal" data-target="#registerDomain{{ all_domain_company.id }}">
+                          Register
+                        </button>
+                      {% else %}
+                        <span class="badge badge-success">Already Registered</span>
+                      {% endif %}
+                    </td>
+                  </tr>
+
+                                
+<div class="modal fade" id="registerDomain{{ all_domain_company.id }}">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            
+            <!-- Modal Header -->
+            <div class="modal-header bg-primary text-white">
+                <h4 class="modal-title">
+                    <i class="fas fa-check-circle"></i> Registration Confirmation
+                </h4>
+                <button type="button" class="close text-white" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            
+            <!-- Modal Body -->
+            <div class="modal-body">
+                
+                <!-- Warning Alert -->
+                <div class="alert alert-warning d-flex align-items-center">
+                    <i class="fas fa-exclamation-triangle fa-2x mr-3"></i>
+                    <div>
+                        <strong>Important Note:</strong> Once you register for a domain and company, you will NOT be able to change your selection later. Please choose carefully.
+                    </div>
+                </div>
+                
+                <form method="POST" action="/student/registerDomain" onsubmit="return confirm('Are you sure you want to register for this domain? This action cannot be undone.');">
+                 
+                    <input type="hidden" name="registerid" value="{{ all_domain_company.id }}">
+                    
+                    <!-- ===== DETAILS CARD (No Table) ===== -->
+                    <div class="card card-outline card-primary">
+                        <div class="card-header">
+                            <h5 class="card-title">
+                                <i class="fas fa-info-circle"></i> Registration Details
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            
+                            <!-- Company Name -->
+                            <div class="row mb-3 pb-2 border-bottom">
+                                <div class="col-sm-4">
+                                    <strong><i class="fas fa-building"></i> Company Name:</strong>
+                                </div>
+                                <div class="col-sm-8">
+                                    {{ all_domain_company.companyName }}
+                                </div>
+                            </div>
+                            
+                            <!-- Domain Name -->
+                            <div class="row mb-3 pb-2 border-bottom">
+                                <div class="col-sm-4">
+                                    <strong><i class="fas fa-cube"></i> Domain Name:</strong>
+                                </div>
+                                <div class="col-sm-8">
+                                    {{ all_domain_company.domainName }}
+                                </div>
+                            </div>
+                            
+                            <!-- Fees -->
+                            <div class="row mb-3 pb-2 border-bottom">
+                                <div class="col-sm-4">
+                                    <strong><i class="fas fa-money-bill-wave"></i> Fees:</strong>
+                                </div>
+                                <div class="col-sm-8">
+                                    Rs. {{ all_domain_company.fees }}
+                                </div>
+                            </div>
+                            
+                            <!-- Syllabus -->
+                            <div class="row mb-0">
+                                <div class="col-sm-4">
+                                    <strong><i class="fas fa-file-pdf"></i> Syllabus:</strong>
+                                </div>
+                                <div class="col-sm-8">
+                                    {% if all_domain_company.syllabus %}
+                                        <a href="{{ url_for('download_syllabus', filename=all_domain_company.syllabus) }}" 
+                                           class="btn btn-info btn-sm" download>
+                                            <i class="fas fa-download"></i> Download Syllabus
+                                        </a>
+                                    {% else %}
+                                        <span class="text-muted">No syllabus available</span>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            
+                        </div>
+                    </div>
+                    
+                    <!-- Confirmation Checkbox -->
+                    <div class="form-check mt-3 p-3 bg-light rounded">
+                        <input type="checkbox" class="form-check-input" id="confirmCheckbox" required>
+                        <label class="form-check-label" for="confirmCheckbox">
+                            <i class="fas fa-check-circle text-success"></i>
+                            I have read the above details and confirm my registration for this company and domain.
+                        </label>
+                    </div>
+                    
+                    <!-- Modal Footer (Inside Form) -->
+                    <div class="modal-footer justify-content-between mt-3">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                            <i class="fas fa-times"></i> Close
+                        </button>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-check"></i> Confirm Registration
+                        </button>
+                    </div>
+                    
+                </form>
+            </div>
+            <!-- /.modal-body -->
+            
+        </div>
+        <!-- /.modal-content -->
+    </div>
+    <!-- /.modal-dialog -->
+</div>
+<!-- /.modal -->
+
+                  {% endfor %}
+                  </tbody>
+                  <tfoot>
+                  <tr>
+                    <th>Sr. No.</th>
+                    <th>Company Name</th>
+                    <th>Domain Name</th>
+                    <th>Fees</th>
+                    <th>Syllabus</th>
+                    <th>Action</th>
+                  </tr>
+                  </tfoot>
+                </table>               
+  
+                  
+              </div>
+              <!-- /.card-body -->
+            </div>
+            <!-- /.card -->
+          </div>
+          <!-- /.col -->
+        </div>
+        <!-- /.row -->
+      </div>
+      <!-- /.container-fluid -->
+    </section>
+    <!-- /.content -->
+  </div>
+  <!-- /.content-wrapper -->
+  {% include "footer.html" %}

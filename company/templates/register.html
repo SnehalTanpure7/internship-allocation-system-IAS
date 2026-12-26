@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Company | Log in</title>
+
+  <!-- Google Font: Source Sans Pro -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700&display=fallback">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='plugins/fontawesome-free/css/all.min.css') }}">
+  <!-- icheck bootstrap -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='plugins/icheck-bootstrap/icheck-bootstrap.min.css') }}">
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='plugins/sweetalert2-theme-bootstrap-4/bootstrap-4.min.css') }}">
+
+  <!-- Theme style -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='dist/css/adminlte.min.css') }}">
+</head>
+<body class="hold-transition login-page">
+<div class="login-box">
+  <div class="login-logo">
+    <a href="/company/login"><b>Company</b></a>
+  </div>
+
+  <div id="flash-messages" style="display: none;">
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                        {% for category, message in messages %}
+                            <span data-category="{{ category }}">{{ message }}</span>
+                        {% endfor %}
+                    {% endif %}
+                {% endwith %}
+            </div>
+  <!-- /.login-logo -->
+  <div class="card">
+    <div class="card-body login-card-body">
+      <p class="login-box-msg">Register as a Company</p>
+
+      <form method="post" action="/company/register" enctype="multipart/form-data">
+        <div class="mb-3">
+          <input type="text" class="form-control" placeholder="Company Name" name="companyName" required>
+        </div>
+        <div class="mb-3">
+          <input type="text" class="form-control" placeholder="Owner Name" name="ownerName" required>
+        </div>
+        <div class="mb-3">
+          <input type="url" class="form-control" placeholder="Company Website" name="companyWebsite" required>
+        </div>
+        <div class="mb-3">
+          <input type="text" class="form-control" placeholder="Contact Number" name="contactNumber" minlength="10" maxlength="10" pattern="[0-9]{10}" oninput="this.value = this.value.replace(/[^0-9]/g, '')" required>
+        </div>
+        <div class="mb-3">
+          <textarea class="form-control" placeholder="Company Address" name="companyAddress" required></textarea>
+        </div>
+        <div class="mb-3">
+          <input type="email" class="form-control" placeholder="Email Address" name="emailAddress" required>
+        </div>
+        <div class="mb-3">
+          <input type="password" class="form-control" placeholder="Password" name="password" required>
+        </div>
+        <div class="row">
+          <div class="col-8">
+          </div>
+          <!-- /.col -->
+          <div class="col-4">
+            <button type="submit" name="submit" class="btn btn-primary btn-block">Register</button>
+          </div>
+          <!-- /.col -->
+        </div>
+      </form>
+      <!-- /.social-auth-links -->
+      <p class="mb-0">
+        Already registered? <a href="/company/login" class="text-center">Login</a>
+      </p>
+    </div>
+    <!-- /.login-card-body -->
+  </div>
+</div>
+<!-- /.login-box -->
+
+<!-- jQuery -->
+<script src="{{ url_for('static', filename='plugins/jquery/jquery.min.js') }}"></script>
+<!-- Bootstrap 4 -->
+<script src="{{ url_for('static', filename='plugins/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
+<!-- AdminLTE App -->
+<script src="{{ url_for('static', filename='dist/js/adminlte.min.js') }}"></script>
+<script src="{{ url_for('static', filename='plugins/sweetalert2/sweetalert2.min.js') }}"></script>
+</body>
+</html>
+<script>
+    // SweetAlert Toast configuration
+    const Toast = Swal.mixin({
+        toast: true,
+        position: 'top-end',
+        showConfirmButton: false,
+        timer: 3000
+    });   
+
+    // Read flash messages from hidden div and show as SweetAlert toasts
+    document.addEventListener('DOMContentLoaded', function() {
+        const flashContainer = document.getElementById('flash-messages');
+        if (flashContainer) {
+            const messages = flashContainer.querySelectorAll('span');
+            messages.forEach(function(span) {
+                const category = span.getAttribute('data-category');
+                const message = span.textContent;
+                
+                if (category === 'success') {
+                    Toast.fire({
+                        icon: 'success',
+                        title: message
+                    });
+                } else if (category === 'error' || category === 'danger') {
+                    Toast.fire({
+                        icon: 'error',
+                        title: message
+                    });
+                }
+            });
+        }
+    });
+</script>

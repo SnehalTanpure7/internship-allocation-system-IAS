@@ -1,0 +1,24 @@
+# Environment variables and secrets
+.env
+.env*
+!.env.example
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+
+# IDE settings
+.vscode/
+
+# Sensitive test file
+test_gemini.py

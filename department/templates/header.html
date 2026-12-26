@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Department</title>
+
+  <!-- Google Font: Source Sans Pro -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700&display=fallback">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='plugins/fontawesome-free/css/all.min.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='plugins/ionicons/css/ionicons.min.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='plugins/tempusdominus-bootstrap-4/css/tempusdominus-bootstrap-4.min.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='plugins/icheck-bootstrap/icheck-bootstrap.min.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='plugins/jqvmap/jqvmap.min.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='plugins/overlayScrollbars/css/OverlayScrollbars.min.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='plugins/daterangepicker/daterangepicker.css') }}">
+  <!-- DataTables -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='plugins/datatables-bs4/css/dataTables.bootstrap4.min.css') }}" >
+  <link rel="stylesheet" href="{{ url_for('static', filename='plugins/datatables-responsive/css/responsive.bootstrap4.min.css') }}" >
+  <link rel="stylesheet" href="{{ url_for('static', filename='plugins/datatables-buttons/css/buttons.bootstrap4.min.css') }}" >
+  <link rel="stylesheet" href="{{ url_for('static', filename='plugins/sweetalert2-theme-bootstrap-4/bootstrap-4.min.css') }}">
+  <!-- Theme style -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='dist/css/adminlte.min.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='plugins/summernote/summernote-bs4.min.css') }}">
+</head>
+<body class="hold-transition sidebar-mini">
+<div class="wrapper">
+  <!-- Navbar -->
+  <nav class="main-header navbar navbar-expand navbar-white navbar-light">
+    <!-- Left navbar links -->
+    <ul class="navbar-nav">
+      <li class="nav-item">
+        <a class="nav-link" data-widget="pushmenu" href="#" role="button"><i class="fas fa-bars"></i></a>
+      </li>
+    </ul>
+  </nav>
+  <!-- /.navbar -->
+
+  <!-- Hidden div to store flash messages -->
+            <div id="flash-messages" style="display: none;">
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                        {% for category, message in messages %}
+                            <span data-category="{{ category }}">{{ message }}</span>
+                        {% endfor %}
+                    {% endif %}
+                {% endwith %}
+            </div>
+            
+  <!-- Main Sidebar Container -->
+  <aside class="main-sidebar sidebar-dark-primary elevation-4">
+    <!-- Brand Logo -->
+    <a href="/department/index" class="brand-link">
+      <img src="{{ url_for('static', filename='dist/img/AdminLTELogo.png') }}" alt="Department" class="brand-image img-circle elevation-3" style="opacity: .8">
+      <span class="brand-text font-weight-light">Department</span>
+    </a>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <!-- Sidebar user (optional) -->
+      <div class="user-panel mt-3 pb-3 mb-3 d-flex">
+        <div class="image">
+          {% if profile_details and profile_details.image %}
+            <img src="{{ url_for('static', filename='profile/' + profile_details.image) }}" class="img-circle elevation-2" alt="Image">
+          {% else %}
+            <img src="{{ url_for('static', filename='dist/img/user2-160x160.jpg') }}" class="img-circle elevation-2" alt="Image">
+          {% endif %}          
+        </div>
+        <div class="info">
+          <a href="#" class="d-block">{{session.get('department_name')}}</a>
+        </div>
+      </div>
+
+      <!-- SidebarSearch Form -->
+      <div class="form-inline">
+        <div class="input-group" data-widget="sidebar-search">
+          <input class="form-control form-control-sidebar" type="search" placeholder="Search" aria-label="Search">
+          <div class="input-group-append">
+            <button class="btn btn-sidebar">
+              <i class="fas fa-search fa-fw"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sidebar Menu -->
+      <nav class="mt-2">
+        <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu" data-accordion="false">
+  
+              <!-- Dashboard - Home/Overview -->
+              <li class="nav-item">
+                <a href="/department/index" class="nav-link">
+                  <i class="nav-icon fas fa-tachometer-alt"></i>
+                  <p>Dashboard</p>
+                </a>
+              </li>
+            
+              <!-- Domains - Categories/Subjects -->
+              <li class="nav-item">
+                <a href="/department/domainList" class="nav-link">
+                  <i class="nav-icon fas fa-cubes"></i>
+                  <p>Domains</p>
+                </a>
+              </li>
+            
+              <!-- Company - Buildings/Business -->
+              <li class="nav-item">
+                <a href="#" class="nav-link">
+                  <i class="nav-icon fas fa-building"></i>
+                  <p>
+                    Company
+                    <i class="fas fa-angle-left right"></i>
+                  </p>
+                </a>
+                <ul class="nav nav-treeview">
+                  <li class="nav-item">
+                    <a href="/department/registeredCompanyList" class="nav-link">
+                      <i class="nav-icon far fa-circle text-primary"></i>
+                      <p>Registered</p>
+                    </a>
+                  </li>
+                  <li class="nav-item">
+                    <a href="/department/rejectedCompanyList" class="nav-link">
+                      <i class="nav-icon far fa-circle text-danger"></i>
+                      <p>Rejected</p>
+                    </a>
+                  </li>
+                  <li class="nav-item">
+                    <a href="/department/approvedCompanyList" class="nav-link">
+                      <i class="nav-icon far fa-circle text-success"></i>
+                      <p>Approved</p>
+                    </a>
+                  </li>
+                </ul>
+              </li>
+            
+              <!-- Domain Verification - Certificate/Shield -->
+              <li class="nav-item">
+                <a href="#" class="nav-link">
+                  <i class="nav-icon fas fa-shield-alt"></i>
+                  <p>
+                    Domain Verification
+                    <i class="fas fa-angle-left right"></i>
+                  </p>
+                </a>
+                <ul class="nav nav-treeview">
+                  <li class="nav-item">
+                    <a href="/department/requestedDomainList" class="nav-link">
+                      <i class="nav-icon far fa-circle text-primary"></i>
+                      <p>Requested</p>
+                    </a>
+                  </li>
+                  <li class="nav-item">
+                    <a href="/department/rejectedDomainList" class="nav-link">
+                      <i class="nav-icon far fa-circle text-danger"></i>
+                      <p>Rejected</p>
+                    </a>
+                  </li>
+                  <li class="nav-item">
+                    <a href="/department/approvedDomainList" class="nav-link">
+                      <i class="nav-icon far fa-circle text-success"></i>
+                      <p>Approved</p>
+                    </a>
+                  </li>
+                </ul>
+              </li>
+            
+              <!-- Students - Users/People -->
+              <li class="nav-item">
+                <a href="/department/studentList" class="nav-link">
+                  <i class="nav-icon fas fa-user-graduate"></i>
+                  <p>Students</p>
+                </a>
+              </li>
+            
+              <!-- Allocation - Assignment/Handshake -->
+              <li class="nav-item">
+                <a href="#" class="nav-link">
+                  <i class="nav-icon fas fa-handshake"></i>
+                  <p>
+                    Allocation
+                    <i class="fas fa-angle-left right"></i>
+                  </p>
+                </a>
+                <ul class="nav nav-treeview">
+                  <li class="nav-item">
+                    <a href="/department/registeredStudentList" class="nav-link">
+                      <i class="nav-icon far fa-circle text-success"></i>
+                      <p>Registered</p>
+                    </a>
+                  </li>
+                  <li class="nav-item">
+                    <a href="/department/waitingStudentList" class="nav-link">
+                      <i class="nav-icon far fa-circle text-warning"></i>
+                      <p>Waiting</p>
+                    </a>
+                  </li>
+                </ul>
+              </li>
+            
+              <!-- Profile - User Account -->
+              <li class="nav-item">
+                <a href="/department/profile" class="nav-link">
+                  <i class="nav-icon fas fa-user-circle"></i>
+                  <p>Profile</p>
+                </a>
+              </li>
+            
+              <!-- Change Password - Key/Lock -->
+              <li class="nav-item">
+                <a href="/department/changePassword" class="nav-link">
+                  <i class="nav-icon fas fa-key"></i>
+                  <p>Change Password</p>
+                </a>
+              </li>
+            
+              <!-- Logout - Sign Out/Door -->
+              <li class="nav-item">
+                <a href="/department/logout" class="nav-link">
+                  <i class="nav-icon fas fa-sign-out-alt"></i>
+                  <p>Logout</p>
+                </a>
+              </li>
+            
+            </ul>
+      </nav>
+      <!-- /.sidebar-menu -->
+    </div>
+    <!-- /.sidebar -->
+  </aside>

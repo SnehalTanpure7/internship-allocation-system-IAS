@@ -1,0 +1,38 @@
+<!-- IASI Chatbot (shared) -->
+<button id="iasi-chatbot-button" title="Chat with IASI">
+    <i class="fas fa-robot"></i>
+</button>
+
+<div id="iasi-chatbot-window">
+    <div class="iasi-chat-header">
+        <div>
+            <h4><i class="fas fa-robot"></i> IASI Assistant</h4>
+            <p>Your IAS AI Assistant</p>
+        </div>
+        <div class="iasi-header-actions">
+            <button id="iasi-close-button" title="Close Chat">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+    </div>
+
+    <div class="iasi-chat-messages" id="iasi-chat-messages">
+        <div class="iasi-message iasi-bot-message">
+            <div class="iasi-message-content">
+            Hello! 👋 I am IASI, your IAS AI Assistant. How can I help you today?
+            </div>
+        </div>
+    </div>
+
+    <div class="iasi-chat-input-area">
+        <input type="text" id="iasi-chat-input" placeholder="Ask me anything..." autocomplete="off">
+        <button id="iasi-send-button" title="Send Message">
+            <i class="fas fa-paper-plane"></i>
+        </button>
+    </div>
+</div>
+
+<link rel="stylesheet" href="{{ url_for('chatbot.static', filename='chatbot.css') }}">
+<script>window.IASI_CHAT_URL = "{{ url_for('chatbot.chat') }}";</script>
+<script src="{{ url_for('chatbot.static', filename='chatbot.js') }}"></script>
+<!-- End IASI Chatbot -->

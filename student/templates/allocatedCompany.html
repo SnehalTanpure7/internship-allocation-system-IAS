@@ -1,0 +1,99 @@
+{% include "header.html" %}
+
+  <!-- Content Wrapper. Contains page content -->
+  <div class="content-wrapper">
+    <!-- Content Header (Page header) -->
+    <section class="content-header">
+      <div class="container-fluid">
+        <div class="row mb-2">
+          <div class="col-sm-6">
+            <h1>Allocated Company</h1>
+          </div>
+          <div class="col-sm-6">
+            <ol class="breadcrumb float-sm-right">
+              <li class="breadcrumb-item"><a href="/student/index">Home</a></li>
+              <li class="breadcrumb-item active">Allocated Company</li>
+            </ol>
+          </div>
+        </div>
+      </div><!-- /.container-fluid -->
+    </section>
+
+    <!-- Main content -->
+    <section class="content">
+      <div class="container-fluid">
+        <div class="row">
+          <div class="col-12">
+            <div class="card">
+              <div class="card-header">
+                  <h3 class="card-title m-0">Allocated Company</h3>
+                </div>
+              <!-- /.card-header -->
+              <div class="card-body">
+                <table id="example1" class="table table-bordered table-striped">
+                  <thead>
+                  <tr>
+                    <th>Sr. No.</th>
+                    <th>Company Name</th>
+                    <th>Owner Name</th>
+                    <th>Website</th>
+                    <th>Address</th>
+                    <th>Email Address</th>
+                    <th>Contact Number</th>
+                    <th>Domain Name</th>
+                    <th>Fees</th>
+                    <th>Syllabus</th>
+                  </tr>
+                  </thead>
+                  <tbody>
+                  {% if allocatedcompany %}                  
+                  <tr>
+                    <td>1</td>
+                    <td>{{ allocatedcompany.companyName }}</td>
+                    <td>{{ allocatedcompany.ownerName }}</td>
+                    <td><a href="{{ allocatedcompany.companyWebsite }}" target="_blank">Website</a></td>
+                    <td>{{ allocatedcompany.companyAddress }}</td>
+                    <td>{{ allocatedcompany.emailAddress }}</td>
+                    <td>{{ allocatedcompany.contactNumber }}</td>
+                    <td>{{ allocatedcompany.domainName }}</td>
+                    <td>Rs. {{ allocatedcompany.fees }}</td>
+                    <td>
+                      {% if allocatedcompany.syllabus %}
+                        <a href="{{ url_for('download_syllabus', filename=allocatedcompany.syllabus) }}" class="btn btn-primary btn-sm" download>Download</a>
+                      {% else %}
+                        No Syllabus
+                      {% endif %}
+                    </td>
+                  </tr>                  
+                  {% endif %}
+                  </tbody>
+                  <tfoot>
+                  <tr>
+                    <th>Sr. No.</th>
+                    <th>Company Name</th>
+                    <th>Owner Name</th>
+                    <th>Website</th>
+                    <th>Address</th>
+                    <th>Email Address</th>
+                    <th>Contact Number</th>
+                    <th>Domain Name</th>
+                    <th>Fees</th>
+                    <th>Syllabus</th>
+                  </tr>
+                  </tfoot>
+                </table>
+              </div>
+              <!-- /.card-body -->
+            </div>
+            <!-- /.card -->
+          </div>
+          <!-- /.col -->
+        </div>
+        <!-- /.row -->
+      </div>
+      <!-- /.container-fluid -->
+    </section>
+    <!-- /.content -->
+  </div>
+  <!-- /.content-wrapper -->
+  {% include "footer.html" %}

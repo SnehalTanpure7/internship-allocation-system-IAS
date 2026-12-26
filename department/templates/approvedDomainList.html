@@ -1,0 +1,115 @@
+{% include "header.html" %}
+  <!-- Content Wrapper. Contains page content -->
+  <div class="content-wrapper">
+    <!-- Content Header (Page header) -->
+    <section class="content-header">
+      <div class="container-fluid">
+        <div class="row mb-2">
+          <div class="col-sm-6">
+            <h1>Approved Domain</h1>
+          </div>
+          <div class="col-sm-6">
+            <ol class="breadcrumb float-sm-right">
+              <li class="breadcrumb-item"><a href="/department/index">Home</a></li>
+              <li class="breadcrumb-item active">Approved Domain</li>
+            </ol>
+          </div>
+        </div>
+      </div><!-- /.container-fluid -->
+    </section>
+
+    <!-- Main content -->
+    <section class="content">
+      <div class="container-fluid">
+        <div class="row">
+          <div class="col-12">
+            <div class="card">
+              <div class="card-header">
+                  <h3 class="card-title m-0">Approved Domain List</h3>
+                </div>
+              <!-- /.card-header -->
+              <div class="card-body">
+                <table id="example1" class="table table-bordered table-striped">
+                  <thead>
+                  <tr>
+                    <th>Sr. No.</th>
+                    <th>Company Name</th>
+                    <th>Domain Name</th>
+                    <th>Fees</th>
+                    <th>Document</th>
+                    <th>Action</th>
+                  </tr>
+                  </thead>
+                  <tbody>
+                    {% for domain in approvedDomains %}
+                  <tr>
+                    <td>{{ loop.index }}</td>
+                    <td>{{ domain['companyName'] }}</td>
+                    <td>{{ domain['domainName'] }}</td>
+                    <td>Rs. {{ domain['fees'] }}</td>
+                    <td>
+                        <a href="{{ url_for('download_syllabus', filename=domain['syllabus']) }}" class="btn btn-primary" download>Download</a>
+                    </td>
+                    <td>
+                        <button type="button" class="btn btn-danger btn-sm" data-toggle="modal" data-target="#rejectDomain{{ domain.id }}">
+                          <i class="fas fa-thumbs-down"></i>
+                        </button>
+                    </td>
+                  </tr>
+
+                  <div class="modal fade" id="rejectDomain{{ domain.id }}">
+                    <div class="modal-dialog">
+                      <div class="modal-content">
+                        <form method="POST" action="/department/domainReject">
+                        <div class="modal-header">
+                          <h4 class="modal-title">Domain Reject</h4>
+                          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">×</span>
+                          </button>
+                        </div>
+                        <div class="modal-body">
+                         
+                              <textarea class="form-control" rows="5" placeholder="Enter Domain Rejection Reason" name="reason" required></textarea>
+                              <input type="hidden" name="domain_id" value="{{ domain.id }}">
+                          
+                        </div>
+                        <div class="modal-footer justify-content-between">
+                          <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                          <button type="submit" name="submit" class="btn btn-primary">Submit</button>
+                        </div>
+                        </form>
+                      </div>
+                      <!-- /.modal-content -->
+                    </div>
+                    <!-- /.modal-dialog -->
+                  </div>
+
+                  {% endfor %}
+                  </tbody>
+                  <tfoot>
+                  <tr>
+                    <th>Sr. No.</th>
+                    <th>Company Name</th>
+                    <th>Domain Name</th>
+                    <th>Fees</th>
+                    <th>Document</th>
+                    <th>Action</th>
+                  </tr>
+                  </tfoot>
+                </table>
+                
+                
+              </div>
+              <!-- /.card-body -->
+            </div>
+            <!-- /.card -->
+          </div>
+          <!-- /.col -->
+        </div>
+        <!-- /.row -->
+      </div>
+      <!-- /.container-fluid -->
+    </section>
+    <!-- /.content -->
+  </div>
+  {% include "footer.html" %}
