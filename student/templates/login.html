@@ -5,110 +5,362 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Student | Log in</title>
 
-  <!-- Google Font: Source Sans Pro -->
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700&display=fallback">
+  <!-- Google Font -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,600,700&display=fallback">
+
   <!-- Font Awesome -->
   <link rel="stylesheet" href="{{ url_for('static', filename='plugins/fontawesome-free/css/all.min.css') }}">
-  <!-- icheck bootstrap -->
-  <link rel="stylesheet" href="{{ url_for('static', filename='plugins/icheck-bootstrap/icheck-bootstrap.min.css') }}">
 
+  <!-- SweetAlert -->
   <link rel="stylesheet" href="{{ url_for('static', filename='plugins/sweetalert2-theme-bootstrap-4/bootstrap-4.min.css') }}">
 
-  <!-- Theme style -->
+  <!-- AdminLTE -->
   <link rel="stylesheet" href="{{ url_for('static', filename='dist/css/adminlte.min.css') }}">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Source Sans Pro', sans-serif;
+      min-height: 100vh;
+      background: #f4f7fc;
+    }
+
+    .login-container {
+      display: flex;
+      min-height: 100vh;
+      width: 100%;
+    }
+
+    /* Left Section */
+    .login-left {
+      width: 48%;
+      background: linear-gradient(145deg, #1a2a67, #172554, #101d45);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 45px;
+      color: white;
+      text-align: center;
+    }
+
+    .login-left .icon-box {
+      width: 100px;
+      height: 100px;
+      border-radius: 25px;
+      background: rgba(255,255,255,0.12);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 28px;
+      font-size: 45px;
+      color: #ffffff;
+    }
+
+    .login-left h1 {
+      font-size: 32px;
+      font-weight: 700;
+      margin-bottom: 15px;
+    }
+
+    .login-left p {
+      font-size: 17px;
+      color: #dbeafe;
+      max-width: 390px;
+      line-height: 1.7;
+    }
+
+    .login-left .student-label {
+      margin-top: 25px;
+      padding: 9px 28px;
+      border: 1px solid rgba(255,255,255,0.35);
+      border-radius: 25px;
+      font-size: 15px;
+      letter-spacing: 1px;
+    }
+
+    /* Right Section */
+    .login-right {
+      width: 52%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 35px;
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 420px;
+      background: #ffffff;
+      padding: 42px 38px;
+      border-radius: 18px;
+      box-shadow: 0 10px 35px rgba(15, 23, 42, 0.08);
+    }
+
+    .login-heading {
+      margin-bottom: 30px;
+    }
+
+    .login-heading h2 {
+      font-size: 28px;
+      font-weight: 700;
+      color: #172554;
+      margin-bottom: 8px;
+    }
+
+    .login-heading p {
+      color: #7b8497;
+      font-size: 15px;
+      margin: 0;
+    }
+
+    .input-group {
+      margin-bottom: 20px;
+    }
+
+    .form-control {
+      height: 48px;
+      border: 1px solid #dce3ef;
+      border-right: none;
+      border-radius: 8px 0 0 8px;
+      padding-left: 14px;
+      font-size: 15px;
+      box-shadow: none !important;
+    }
+
+    .form-control:focus {
+      border-color: #3b82f6;
+    }
+
+    .input-group-text {
+      background: #ffffff;
+      border: 1px solid #dce3ef;
+      border-left: none;
+      border-radius: 0 8px 8px 0;
+      color: #64748b;
+      padding: 0 16px;
+    }
+
+    .input-group:focus-within .input-group-text {
+      border-color: #3b82f6;
+      color: #2563eb;
+    }
+
+    .btn-login {
+      width: 100%;
+      height: 48px;
+      background: linear-gradient(90deg, #2563eb, #3b82f6);
+      border: none;
+      border-radius: 8px;
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .btn-login:hover {
+      background: linear-gradient(90deg, #1d4ed8, #2563eb);
+      color: #ffffff;
+      box-shadow: 0 5px 15px rgba(37, 99, 235, 0.25);
+    }
+
+    .login-footer {
+      text-align: center;
+      margin-top: 25px;
+      color: #94a3b8;
+      font-size: 13px;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .login-container {
+        flex-direction: column;
+      }
+
+      .login-left {
+        width: 100%;
+        min-height: 260px;
+        padding: 30px 20px;
+      }
+
+      .login-left .icon-box {
+        width: 65px;
+        height: 65px;
+        font-size: 30px;
+        border-radius: 18px;
+        margin-bottom: 15px;
+      }
+
+      .login-left h1 {
+        font-size: 24px;
+      }
+
+      .login-left p {
+        font-size: 14px;
+      }
+
+      .login-left .student-label {
+        margin-top: 12px;
+      }
+
+      .login-right {
+        width: 100%;
+        padding: 30px 18px;
+      }
+
+      .login-card {
+        padding: 32px 24px;
+      }
+    }
+  </style>
 </head>
-<body class="hold-transition login-page">
-  <div id="flash-messages" style="display: none;">
-                {% with messages = get_flashed_messages(with_categories=true) %}
-                    {% if messages %}
-                        {% for category, message in messages %}
-                            <span data-category="{{ category }}">{{ message }}</span>
-                        {% endfor %}
-                    {% endif %}
-                {% endwith %}
-            </div>
-<div class="login-box">
-  <div class="login-logo">
-      <h3>Internship Allocation System</h3>
-    <a href="/student/login"><b>Student</b></a>
-  </div>
-  <!-- /.login-logo -->
-  <div class="card">
-    <div class="card-body login-card-body">
-      <p class="login-box-msg">Sign in to start your session</p>
 
-      <form method="post" action="/student/login">
-        <div class="input-group mb-3">
-          <input type="text" class="form-control" placeholder="Mobile Number" minlength="10" maxlength="10" name="mobileNumber" pattern="[0-9]{10}" oninput="this.value = this.value.replace(/[^0-9]/g, '')" required>
-          <div class="input-group-append">
-            <div class="input-group-text">
-              <span class="fas fa-envelope"></span>
-            </div>
-          </div>
-        </div>
-        <div class="input-group mb-3">
-          <input type="password" class="form-control" placeholder="Password" name="password" required>
-          <div class="input-group-append">
-            <div class="input-group-text">
-              <span class="fas fa-lock"></span>
-            </div>
-          </div>
-        </div>
-        <div class="row">
-          <div class="col-8">
-          </div>
-          <!-- /.col -->
-          <div class="col-4">
-            <button type="submit" name="submit" class="btn btn-primary btn-block">Sign In</button>
-          </div>
-          <!-- /.col -->
-        </div>
-      </form>
+<body>
+
+  <!-- Flash Messages -->
+  <div id="flash-messages" style="display:none;">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <span data-category="{{ category }}">{{ message }}</span>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+  </div>
+
+  <div class="login-container">
+
+    <!-- Left Branding Section -->
+    <div class="login-left">
+
+      <div class="icon-box">
+        <i class="fas fa-user-graduate"></i>
+      </div>
+
+      <h1>Internship Allocation System</h1>
+
+      <p>
+        Explore internship opportunities, register for domains
+        and track your internship allocation through one platform.
+      </p>
+
+      <div class="student-label">
+        STUDENT PORTAL
+      </div>
+
     </div>
-    <!-- /.login-card-body -->
-  </div>
-</div>
-<!-- /.login-box -->
 
-<!-- jQuery -->
-<script src="{{ url_for('static', filename='plugins/jquery/jquery.min.js') }}"></script>
-<!-- Bootstrap 4 -->
-<script src="{{ url_for('static', filename='plugins/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
-<!-- AdminLTE App -->
-<script src="{{ url_for('static', filename='dist/js/adminlte.min.js') }}"></script>
-<script src="{{ url_for('static', filename='plugins/sweetalert2/sweetalert2.min.js') }}"></script>
+    <!-- Right Login Section -->
+    <div class="login-right">
+
+      <div class="login-card">
+
+        <div class="login-heading">
+          <h2>Welcome Back!</h2>
+          <p>Sign in to access your student account.</p>
+        </div>
+
+        <form method="post" action="/student/login">
+
+          <!-- Mobile Number -->
+          <div class="input-group">
+            <input
+              type="text"
+              class="form-control"
+              placeholder="Mobile Number"
+              minlength="10"
+              maxlength="10"
+              name="mobileNumber"
+              pattern="[0-9]{10}"
+              oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+              required
+            >
+
+            <div class="input-group-append">
+              <div class="input-group-text">
+                <span class="fas fa-mobile-alt"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Password -->
+          <div class="input-group">
+            <input
+              type="password"
+              class="form-control"
+              placeholder="Password"
+              name="password"
+              required
+            >
+
+            <div class="input-group-append">
+              <div class="input-group-text">
+                <span class="fas fa-lock"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sign In Button -->
+          <button type="submit" name="submit" class="btn btn-login">
+            Sign In <i class="fas fa-arrow-right ml-2"></i>
+          </button>
+
+        </form>
+
+        <div class="login-footer">
+          Internship Allocation System
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Scripts -->
+  <script src="{{ url_for('static', filename='plugins/jquery/jquery.min.js') }}"></script>
+  <script src="{{ url_for('static', filename='plugins/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
+  <script src="{{ url_for('static', filename='dist/js/adminlte.min.js') }}"></script>
+  <script src="{{ url_for('static', filename='plugins/sweetalert2/sweetalert2.min.js') }}"></script>
+
+  <!-- SweetAlert Flash Messages -->
+  <script>
+    const Toast = Swal.mixin({
+      toast: true,
+      position: 'top-end',
+      showConfirmButton: false,
+      timer: 3000
+    });
+
+    document.addEventListener('DOMContentLoaded', function () {
+      const flashContainer = document.getElementById('flash-messages');
+
+      if (flashContainer) {
+        const messages = flashContainer.querySelectorAll('span');
+
+        messages.forEach(function (span) {
+          const category = span.getAttribute('data-category');
+          const message = span.textContent;
+
+          if (category === 'success') {
+            Toast.fire({
+              icon: 'success',
+              title: message
+            });
+          } else if (category === 'error' || category === 'danger') {
+            Toast.fire({
+              icon: 'error',
+              title: message
+            });
+          }
+        });
+      }
+    });
+  </script>
+
 </body>
 </html>
-<script>
-    // SweetAlert Toast configuration
-    const Toast = Swal.mixin({
-        toast: true,
-        position: 'top-end',
-        showConfirmButton: false,
-        timer: 3000
-    });   
-
-    // Read flash messages from hidden div and show as SweetAlert toasts
-    document.addEventListener('DOMContentLoaded', function() {
-        const flashContainer = document.getElementById('flash-messages');
-        if (flashContainer) {
-            const messages = flashContainer.querySelectorAll('span');
-            messages.forEach(function(span) {
-                const category = span.getAttribute('data-category');
-                const message = span.textContent;
-                
-                if (category === 'success') {
-                    Toast.fire({
-                        icon: 'success',
-                        title: message
-                    });
-                } else if (category === 'error' || category === 'danger') {
-                    Toast.fire({
-                        icon: 'error',
-                        title: message
-                    });
-                }
-            });
-        }
-    });
-</script>

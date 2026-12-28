@@ -53010,3 +53010,52 @@ a.text-muted:hover {
   border-color: #4b545c !important;
 }
 /*# sourceMappingURL=adminlte.css.map */
+/* ===== NAVY BLUE + SKY BLUE THEME ===== */
+
+/* Sidebar */
+.main-sidebar {
+    background-color: #172554 !important;
+}
+
+/* Sidebar Brand */
+.brand-link {
+    background-color: #172554 !important;
+    color: #ffffff !important;
+}
+
+/* Sidebar Menu */
+.nav-sidebar .nav-link {
+    color: #dbeafe !important;
+}
+
+/* Active Menu */
+.nav-sidebar .nav-link.active {
+    background-color: #2563eb !important;
+    color: #ffffff !important;
+}
+
+/* Navbar */
+.main-header {
+    background-color: #ffffff !important;
+}
+
+/* Dashboard Background */
+.content-wrapper {
+    background-color: #f1f5f9 !important;
+}
+
+/* Primary Buttons */
+.btn-primary {
+    background-color: #2563eb !important;
+    border-color: #2563eb !important;
+}
+
+/* Info Boxes */
+.info-box {
+    background-color: #ffffff !important;
+}
+
+/* Card Header */
+.card-primary:not(.card-outline) > .card-header {
+    background-color: #172554 !important;
+}

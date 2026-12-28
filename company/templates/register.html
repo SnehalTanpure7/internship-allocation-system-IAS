@@ -1,123 +1,475 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Company | Log in</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Company | Register</title>
 
-  <!-- Google Font: Source Sans Pro -->
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700&display=fallback">
-  <!-- Font Awesome -->
-  <link rel="stylesheet" href="{{ url_for('static', filename='plugins/fontawesome-free/css/all.min.css') }}">
-  <!-- icheck bootstrap -->
-  <link rel="stylesheet" href="{{ url_for('static', filename='plugins/icheck-bootstrap/icheck-bootstrap.min.css') }}">
+    <!-- Google Font -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,600,700&display=fallback">
 
-  <link rel="stylesheet" href="{{ url_for('static', filename='plugins/sweetalert2-theme-bootstrap-4/bootstrap-4.min.css') }}">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='plugins/fontawesome-free/css/all.min.css') }}">
 
-  <!-- Theme style -->
-  <link rel="stylesheet" href="{{ url_for('static', filename='dist/css/adminlte.min.css') }}">
+    <!-- SweetAlert -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='plugins/sweetalert2-theme-bootstrap-4/bootstrap-4.min.css') }}">
+
+    <!-- AdminLTE -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='dist/css/adminlte.min.css') }}">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Source Sans Pro', sans-serif;
+            background: #f1f5fb;
+            min-height: 100vh;
+        }
+
+        /* Main Layout */
+        .register-container {
+            display: flex;
+            min-height: 100vh;
+            width: 100%;
+        }
+
+        /* Left Branding Section */
+        .register-left {
+            width: 40%;
+            background: linear-gradient(145deg, #172554, #1e3a8a, #0f255c);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+            color: #ffffff;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .register-left::before {
+            content: "";
+            position: absolute;
+            width: 350px;
+            height: 350px;
+            border: 1px solid rgba(255,255,255,0.10);
+            border-radius: 50%;
+            top: -100px;
+            left: -100px;
+        }
+
+        .register-left::after {
+            content: "";
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border: 1px solid rgba(255,255,255,0.10);
+            border-radius: 50%;
+            bottom: -100px;
+            right: -80px;
+        }
+
+        .branding-content {
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            max-width: 430px;
+        }
+
+        .brand-icon {
+            width: 85px;
+            height: 85px;
+            background: rgba(255,255,255,0.12);
+            border: 1px solid rgba(255,255,255,0.25);
+            border-radius: 22px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 25px;
+            font-size: 38px;
+            color: #bfdbfe;
+        }
+
+        .branding-content h1 {
+            font-size: 34px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: #ffffff;
+        }
+
+        .branding-content h2 {
+            font-size: 23px;
+            font-weight: 400;
+            color: #bfdbfe;
+        }
+
+        .branding-content p {
+            color: #dbeafe;
+            font-size: 16px;
+            line-height: 1.6;
+            margin-top: 20px;
+        }
+
+        /* Right Section */
+        .register-right {
+            width: 60%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 35px;
+            background: #f1f5fb;
+        }
+
+        /* Register Card */
+        .register-card {
+            width: 100%;
+            max-width: 560px;
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 30px 35px;
+            box-shadow: 0 10px 35px rgba(15, 23, 42, 0.09);
+            border: 1px solid #e5eaf2;
+        }
+
+        .register-card h3 {
+            text-align: center;
+            color: #172554;
+            font-size: 27px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .register-subtitle {
+            text-align: center;
+            color: #64748b;
+            font-size: 15px;
+            margin-bottom: 25px;
+        }
+
+        /* Input Fields */
+        .register-card .form-control {
+            height: 45px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 10px 13px;
+            font-size: 15px;
+            box-shadow: none;
+            margin-bottom: 15px;
+        }
+
+        .register-card textarea.form-control {
+            height: 75px;
+            resize: vertical;
+        }
+
+        .register-card .form-control:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 2px rgba(37,99,235,0.08);
+        }
+
+        /* Register Button */
+        .register-btn {
+            width: 100%;
+            height: 47px;
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            border: none;
+            border-radius: 8px;
+            color: #ffffff;
+            font-size: 17px;
+            font-weight: 600;
+            transition: all 0.25s ease;
+        }
+
+        .register-btn:hover {
+            background: linear-gradient(135deg, #1d4ed8, #1e40af);
+            color: #ffffff;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 12px rgba(37,99,235,0.25);
+        }
+
+        /* Login Link */
+        .login-text {
+            text-align: center;
+            margin-top: 22px;
+            margin-bottom: 0;
+            color: #64748b;
+            font-size: 15px;
+        }
+
+        .login-text a {
+            color: #2563eb;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .login-text a:hover {
+            color: #1e40af;
+            text-decoration: underline;
+        }
+
+        /* Tablet */
+        @media (max-width: 900px) {
+            .register-left {
+                width: 35%;
+                padding: 20px;
+            }
+
+            .register-right {
+                width: 65%;
+                padding: 20px;
+            }
+
+            .branding-content h1 {
+                font-size: 26px;
+            }
+
+            .register-card {
+                padding: 25px;
+            }
+        }
+
+        /* Mobile */
+        @media (max-width: 650px) {
+            .register-container {
+                flex-direction: column;
+            }
+
+            .register-left {
+                width: 100%;
+                min-height: 190px;
+                padding: 22px 15px;
+            }
+
+            .brand-icon {
+                width: 58px;
+                height: 58px;
+                font-size: 26px;
+                margin-bottom: 12px;
+                border-radius: 15px;
+            }
+
+            .branding-content h1 {
+                font-size: 23px;
+            }
+
+            .branding-content h2 {
+                font-size: 19px;
+                margin-bottom: 0;
+            }
+
+            .branding-content p {
+                display: none;
+            }
+
+            .register-right {
+                width: 100%;
+                padding: 25px 16px;
+            }
+
+            .register-card {
+                max-width: 500px;
+                padding: 25px 20px;
+            }
+
+            .register-card h3 {
+                font-size: 24px;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .register-left {
+                min-height: 170px;
+            }
+
+            .branding-content h1 {
+                font-size: 20px;
+            }
+
+            .register-card {
+                padding: 22px 16px;
+            }
+        }
+    </style>
 </head>
-<body class="hold-transition login-page">
-<div class="login-box">
-  <div class="login-logo">
-    <a href="/company/login"><b>Company</b></a>
-  </div>
 
-  <div id="flash-messages" style="display: none;">
-                {% with messages = get_flashed_messages(with_categories=true) %}
-                    {% if messages %}
-                        {% for category, message in messages %}
-                            <span data-category="{{ category }}">{{ message }}</span>
-                        {% endfor %}
-                    {% endif %}
-                {% endwith %}
-            </div>
-  <!-- /.login-logo -->
-  <div class="card">
-    <div class="card-body login-card-body">
-      <p class="login-box-msg">Register as a Company</p>
+<body>
 
-      <form method="post" action="/company/register" enctype="multipart/form-data">
-        <div class="mb-3">
-          <input type="text" class="form-control" placeholder="Company Name" name="companyName" required>
-        </div>
-        <div class="mb-3">
-          <input type="text" class="form-control" placeholder="Owner Name" name="ownerName" required>
-        </div>
-        <div class="mb-3">
-          <input type="url" class="form-control" placeholder="Company Website" name="companyWebsite" required>
-        </div>
-        <div class="mb-3">
-          <input type="text" class="form-control" placeholder="Contact Number" name="contactNumber" minlength="10" maxlength="10" pattern="[0-9]{10}" oninput="this.value = this.value.replace(/[^0-9]/g, '')" required>
-        </div>
-        <div class="mb-3">
-          <textarea class="form-control" placeholder="Company Address" name="companyAddress" required></textarea>
-        </div>
-        <div class="mb-3">
-          <input type="email" class="form-control" placeholder="Email Address" name="emailAddress" required>
-        </div>
-        <div class="mb-3">
-          <input type="password" class="form-control" placeholder="Password" name="password" required>
-        </div>
-        <div class="row">
-          <div class="col-8">
-          </div>
-          <!-- /.col -->
-          <div class="col-4">
-            <button type="submit" name="submit" class="btn btn-primary btn-block">Register</button>
-          </div>
-          <!-- /.col -->
-        </div>
-      </form>
-      <!-- /.social-auth-links -->
-      <p class="mb-0">
-        Already registered? <a href="/company/login" class="text-center">Login</a>
-      </p>
+    <!-- Flash Messages -->
+    <div id="flash-messages" style="display:none;">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <span data-category="{{ category }}">{{ message }}</span>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
     </div>
-    <!-- /.login-card-body -->
-  </div>
-</div>
-<!-- /.login-box -->
 
-<!-- jQuery -->
-<script src="{{ url_for('static', filename='plugins/jquery/jquery.min.js') }}"></script>
-<!-- Bootstrap 4 -->
-<script src="{{ url_for('static', filename='plugins/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
-<!-- AdminLTE App -->
-<script src="{{ url_for('static', filename='dist/js/adminlte.min.js') }}"></script>
-<script src="{{ url_for('static', filename='plugins/sweetalert2/sweetalert2.min.js') }}"></script>
+    <div class="register-container">
+
+        <!-- LEFT BRANDING SECTION -->
+        <div class="register-left">
+
+            <div class="branding-content">
+
+                <div class="brand-icon">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+
+                <h1>Internship Allocation System</h1>
+
+                <h2>Company</h2>
+
+                <p>
+                    Join our platform and manage your internship
+                    opportunities and student allocations easily.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- RIGHT REGISTER SECTION -->
+        <div class="register-right">
+
+            <div class="register-card">
+
+                <h3>Create Company Account</h3>
+
+                <p class="register-subtitle">
+                    Register as a Company
+                </p>
+
+                <!-- Existing Registration Form -->
+                <form method="post"
+                      action="/company/register"
+                      enctype="multipart/form-data">
+
+                    <input type="text"
+                           class="form-control"
+                           placeholder="Company Name"
+                           name="companyName"
+                           required>
+
+                    <input type="text"
+                           class="form-control"
+                           placeholder="Owner Name"
+                           name="ownerName"
+                           required>
+
+                    <input type="url"
+                           class="form-control"
+                           placeholder="Company Website"
+                           name="companyWebsite"
+                           required>
+
+                    <input type="text"
+                           class="form-control"
+                           placeholder="Contact Number"
+                           name="contactNumber"
+                           minlength="10"
+                           maxlength="10"
+                           pattern="[0-9]{10}"
+                           oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+                           required>
+
+                    <textarea class="form-control"
+                              placeholder="Company Address"
+                              name="companyAddress"
+                              required></textarea>
+
+                    <input type="email"
+                           class="form-control"
+                           placeholder="Email Address"
+                           name="emailAddress"
+                           required>
+
+                    <input type="password"
+                           class="form-control"
+                           placeholder="Password"
+                           name="password"
+                           required>
+
+                    <button type="submit"
+                            name="submit"
+                            class="btn register-btn">
+                        Register
+                    </button>
+
+                </form>
+
+                <!-- Existing Login Link -->
+                <p class="login-text">
+                    Already registered?
+                    <a href="/company/login">Login</a>
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Scripts -->
+    <script src="{{ url_for('static', filename='plugins/jquery/jquery.min.js') }}"></script>
+
+    <script src="{{ url_for('static', filename='plugins/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
+
+    <script src="{{ url_for('static', filename='dist/js/adminlte.min.js') }}"></script>
+
+    <script src="{{ url_for('static', filename='plugins/sweetalert2/sweetalert2.min.js') }}"></script>
+
+
+    <!-- SweetAlert Toast -->
+    <script>
+        const Toast = Swal.mixin({
+            toast: true,
+            position: 'top-end',
+            showConfirmButton: false,
+            timer: 3000
+        });
+
+        document.addEventListener('DOMContentLoaded', function() {
+
+            const flashContainer = document.getElementById('flash-messages');
+
+            if (flashContainer) {
+
+                const messages = flashContainer.querySelectorAll('span');
+
+                messages.forEach(function(span) {
+
+                    const category = span.getAttribute('data-category');
+                    const message = span.textContent;
+
+                    if (category === 'success') {
+
+                        Toast.fire({
+                            icon: 'success',
+                            title: message
+                        });
+
+                    } else if (category === 'error' || category === 'danger') {
+
+                        Toast.fire({
+                            icon: 'error',
+                            title: message
+                        });
+
+                    }
+
+                });
+
+            }
+
+        });
+    </script>
+
 </body>
 </html>
-<script>
-    // SweetAlert Toast configuration
-    const Toast = Swal.mixin({
-        toast: true,
-        position: 'top-end',
-        showConfirmButton: false,
-        timer: 3000
-    });   
-
-    // Read flash messages from hidden div and show as SweetAlert toasts
-    document.addEventListener('DOMContentLoaded', function() {
-        const flashContainer = document.getElementById('flash-messages');
-        if (flashContainer) {
-            const messages = flashContainer.querySelectorAll('span');
-            messages.forEach(function(span) {
-                const category = span.getAttribute('data-category');
-                const message = span.textContent;
-                
-                if (category === 'success') {
-                    Toast.fire({
-                        icon: 'success',
-                        title: message
-                    });
-                } else if (category === 'error' || category === 'danger') {
-                    Toast.fire({
-                        icon: 'error',
-                        title: message
-                    });
-                }
-            });
-        }
-    });
-</script>

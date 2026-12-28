@@ -1,118 +1,557 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Company | Log in</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Company | Log in</title>
 
-  <!-- Google Font: Source Sans Pro -->
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700&display=fallback">
-  <!-- Font Awesome -->
-  <link rel="stylesheet" href="{{ url_for('static', filename='plugins/fontawesome-free/css/all.min.css') }}">
-  <!-- icheck bootstrap -->
-  <link rel="stylesheet" href="{{ url_for('static', filename='plugins/icheck-bootstrap/icheck-bootstrap.min.css') }}">
+    <!-- Google Font -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,600,700&display=fallback">
 
-  <link rel="stylesheet" href="{{ url_for('static', filename='plugins/sweetalert2-theme-bootstrap-4/bootstrap-4.min.css') }}">
-  <!-- Theme style -->
-  <link rel="stylesheet" href="{{ url_for('static', filename='dist/css/adminlte.min.css') }}">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='plugins/fontawesome-free/css/all.min.css') }}">
+
+    <!-- SweetAlert -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='plugins/sweetalert2-theme-bootstrap-4/bootstrap-4.min.css') }}">
+
+    <!-- AdminLTE -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='dist/css/adminlte.min.css') }}">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Source Sans Pro', sans-serif;
+            background: #f1f5fb;
+            min-height: 100vh;
+        }
+
+        /* Main Layout */
+
+        .login-container {
+            display: flex;
+            min-height: 100vh;
+            width: 100%;
+        }
+
+        /* Left Branding Section */
+
+        .login-left {
+            width: 45%;
+            background: linear-gradient(
+                145deg,
+                #172554,
+                #1e3a8a,
+                #0f255c
+            );
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 50px;
+            color: #ffffff;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .login-left::before {
+            content: "";
+            position: absolute;
+            width: 350px;
+            height: 350px;
+            border: 1px solid rgba(255,255,255,0.10);
+            border-radius: 50%;
+            top: -100px;
+            left: -100px;
+        }
+
+        .login-left::after {
+            content: "";
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border: 1px solid rgba(255,255,255,0.10);
+            border-radius: 50%;
+            bottom: -100px;
+            right: -80px;
+        }
+
+        .branding-content {
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            max-width: 450px;
+        }
+
+        .brand-icon {
+            width: 85px;
+            height: 85px;
+            background: rgba(255,255,255,0.12);
+            border: 1px solid rgba(255,255,255,0.25);
+            border-radius: 22px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 28px;
+            font-size: 38px;
+            color: #bfdbfe;
+        }
+
+        .branding-content h1 {
+            font-size: 34px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: #ffffff;
+        }
+
+        .branding-content h2 {
+            font-size: 23px;
+            font-weight: 400;
+            color: #bfdbfe;
+            margin-bottom: 0;
+        }
+
+        /* Small Additional Content */
+
+        .brand-description {
+            color: #dbeafe;
+            font-size: 15px;
+            line-height: 1.8;
+            max-width: 360px;
+            margin: 22px auto;
+        }
+
+        .brand-tagline {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 11px 18px;
+            border-radius: 30px;
+            background: rgba(255,255,255,.10);
+            color: #bfdbfe;
+            font-size: 13px;
+        }
+
+        .brand-tagline i {
+            margin-right: 8px;
+            color: #93c5fd;
+        }
+
+        /* Right Login Section */
+
+        .login-right {
+            width: 55%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 35px;
+            background: #f1f5fb;
+        }
+
+        /* Login Card */
+
+        .login-card {
+            width: 100%;
+            max-width: 440px;
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 40px 38px;
+            box-shadow: 0 10px 35px rgba(15, 23, 42, 0.09);
+            border: 1px solid #e5eaf2;
+        }
+
+        .login-card h3 {
+            text-align: center;
+            color: #172554;
+            font-size: 27px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .login-box-msg {
+            text-align: center;
+            color: #64748b;
+            font-size: 16px;
+            margin-bottom: 30px;
+        }
+
+        /* Input Fields */
+
+        .input-group {
+            margin-bottom: 22px;
+        }
+
+        .input-group .form-control {
+            height: 50px;
+            border: 1px solid #cbd5e1;
+            border-right: none;
+            border-radius: 8px 0 0 8px;
+            padding: 12px 15px;
+            font-size: 15px;
+            box-shadow: none;
+        }
+
+        .input-group .form-control:focus {
+            border-color: #2563eb;
+        }
+
+        .input-group-text {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-left: none;
+            border-radius: 0 8px 8px 0;
+            color: #64748b;
+            padding: 0 16px;
+        }
+
+        .input-group:focus-within .input-group-text {
+            border-color: #2563eb;
+        }
+
+        /* Sign In Button */
+
+        .login-btn {
+            width: 100%;
+            height: 49px;
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            border: none;
+            border-radius: 8px;
+            color: #ffffff;
+            font-size: 17px;
+            font-weight: 600;
+            transition: all 0.25s ease;
+        }
+
+        .login-btn:hover {
+            background: linear-gradient(135deg, #1d4ed8, #1e40af);
+            color: #ffffff;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 12px rgba(37, 99, 235, 0.25);
+        }
+
+        /* Register Link */
+
+        .register-text {
+            text-align: center;
+            margin-top: 25px;
+            margin-bottom: 0;
+            color: #64748b;
+            font-size: 15px;
+        }
+
+        .register-text a {
+            color: #2563eb;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .register-text a:hover {
+            color: #1e40af;
+            text-decoration: underline;
+        }
+
+        /* Responsive Design */
+
+        @media (max-width: 900px) {
+
+            .login-left {
+                width: 40%;
+                padding: 25px;
+            }
+
+            .login-right {
+                width: 60%;
+                padding: 25px;
+            }
+
+            .branding-content h1 {
+                font-size: 27px;
+            }
+
+            .login-card {
+                padding: 32px 25px;
+            }
+        }
+
+        @media (max-width: 650px) {
+
+            .login-container {
+                flex-direction: column;
+            }
+
+            .login-left {
+                width: 100%;
+                min-height: 270px;
+                padding: 25px 15px;
+            }
+
+            .brand-icon {
+                width: 60px;
+                height: 60px;
+                font-size: 27px;
+                margin-bottom: 14px;
+                border-radius: 16px;
+            }
+
+            .branding-content h1 {
+                font-size: 24px;
+            }
+
+            .branding-content h2 {
+                font-size: 19px;
+            }
+
+            .brand-description {
+                font-size: 13px;
+                margin: 13px auto;
+            }
+
+            .brand-tagline {
+                margin-top: 8px;
+                font-size: 12px;
+            }
+
+            .login-right {
+                width: 100%;
+                padding: 30px 18px;
+                flex: 1;
+            }
+
+            .login-card {
+                max-width: 440px;
+                padding: 30px 22px;
+            }
+
+            .login-card h3 {
+                font-size: 24px;
+            }
+        }
+
+        @media (max-width: 380px) {
+
+            .login-left {
+                min-height: 250px;
+            }
+
+            .branding-content h1 {
+                font-size: 21px;
+            }
+
+            .login-card {
+                padding: 25px 17px;
+            }
+        }
+
+    </style>
 </head>
-<body class="hold-transition login-page">
-  <div id="flash-messages" style="display: none;">
-                {% with messages = get_flashed_messages(with_categories=true) %}
-                    {% if messages %}
-                        {% for category, message in messages %}
-                            <span data-category="{{ category }}">{{ message }}</span>
-                        {% endfor %}
-                    {% endif %}
-                {% endwith %}
-            </div>
-<div class="login-box">
-  <div class="login-logo">
-      <h3>Internship Allocation System</h3>
-    <a href="/company/login"><b>Company</b></a>
-  </div>
-  
-  <!-- /.login-logo -->
-  <div class="card">
-    <div class="card-body login-card-body">
-      <p class="login-box-msg">Sign in to start your session</p>
 
-      <form method="post" action="/company/login">
-        <div class="input-group mb-3">
-          <input type="email" class="form-control" placeholder="Email Address" name="emailAddress" required>
-          <div class="input-group-append">
-            <div class="input-group-text">
-              <span class="fas fa-envelope"></span>
-            </div>
-          </div>
-        </div>
-        <div class="input-group mb-3">
-          <input type="password" class="form-control" placeholder="Password" name="password" required>
-          <div class="input-group-append">
-            <div class="input-group-text">
-              <span class="fas fa-lock"></span>
-            </div>
-          </div>
-        </div>
-        <div class="row">
-          <div class="col-8">
-          </div>
-          <!-- /.col -->
-          <div class="col-4">
-            <button type="submit" name="submit" class="btn btn-primary btn-block">Sign In</button>
-          </div>
-          <!-- /.col -->
-        </div>
-      </form>
-      <!-- /.social-auth-links -->
-      <p class="mb-0">
-        Nor registered yet? <a href="/company/register" class="text-center">Register</a>
-      </p>
+<body>
+
+    <!-- Flash Messages -->
+
+    <div id="flash-messages" style="display:none;">
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+
+            {% if messages %}
+
+                {% for category, message in messages %}
+
+                    <span data-category="{{ category }}">{{ message }}</span>
+
+                {% endfor %}
+
+            {% endif %}
+
+        {% endwith %}
+
     </div>
-    <!-- /.login-card-body -->
-  </div>
-</div>
-<!-- /.login-box -->
 
-<!-- jQuery -->
-<script src="{{ url_for('static', filename='plugins/jquery/jquery.min.js') }}"></script>
-<!-- Bootstrap 4 -->
-<script src="{{ url_for('static', filename='plugins/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
-<!-- AdminLTE App -->
-<script src="{{ url_for('static', filename='dist/js/adminlte.min.js') }}"></script>
-<script src="{{ url_for('static', filename='plugins/sweetalert2/sweetalert2.min.js') }}"></script>
+
+    <div class="login-container">
+
+
+        <!-- LEFT SECTION -->
+
+        <div class="login-left">
+
+            <div class="branding-content">
+
+                <div class="brand-icon">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+
+                <h1>Internship Allocation System</h1>
+
+                <h2>Company Portal</h2>
+
+                <p class="brand-description">
+                    Manage your company profile and submit internship
+                    opportunities for students through our platform.
+                </p>
+
+                <div class="brand-tagline">
+                    <i class="fas fa-handshake"></i>
+                    Connecting Companies With Talent
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- RIGHT SECTION -->
+
+        <div class="login-right">
+
+            <div class="login-card">
+
+                <h3>Welcome Back!</h3>
+
+                <p class="login-box-msg">
+                    Sign in to start your session
+                </p>
+
+
+                <!-- Existing Login Form -->
+
+                <form method="post" action="/company/login">
+
+
+                    <!-- Email -->
+
+                    <div class="input-group">
+
+                        <input
+                            type="email"
+                            class="form-control"
+                            placeholder="Email Address"
+                            name="emailAddress"
+                            required
+                        >
+
+                        <div class="input-group-append">
+
+                            <div class="input-group-text">
+                                <span class="fas fa-envelope"></span>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Password -->
+
+                    <div class="input-group">
+
+                        <input
+                            type="password"
+                            class="form-control"
+                            placeholder="Password"
+                            name="password"
+                            required
+                        >
+
+                        <div class="input-group-append">
+
+                            <div class="input-group-text">
+                                <span class="fas fa-lock"></span>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Sign In Button -->
+
+                    <button
+                        type="submit"
+                        name="submit"
+                        class="btn login-btn"
+                    >
+                        Sign In
+                    </button>
+
+                </form>
+
+
+                <!-- Register Link -->
+
+                <p class="register-text">
+                    Not registered yet?
+                    <a href="/company/register">Register</a>
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Scripts -->
+
+    <script src="{{ url_for('static', filename='plugins/jquery/jquery.min.js') }}"></script>
+
+    <script src="{{ url_for('static', filename='plugins/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
+
+    <script src="{{ url_for('static', filename='dist/js/adminlte.min.js') }}"></script>
+
+    <script src="{{ url_for('static', filename='plugins/sweetalert2/sweetalert2.min.js') }}"></script>
+
+
+    <!-- SweetAlert Toast -->
+
+    <script>
+
+        const Toast = Swal.mixin({
+            toast: true,
+            position: 'top-end',
+            showConfirmButton: false,
+            timer: 3000
+        });
+
+        document.addEventListener('DOMContentLoaded', function() {
+
+            const flashContainer = document.getElementById('flash-messages');
+
+            if (flashContainer) {
+
+                const messages = flashContainer.querySelectorAll('span');
+
+                messages.forEach(function(span) {
+
+                    const category = span.getAttribute('data-category');
+                    const message = span.textContent;
+
+                    if (category === 'success') {
+
+                        Toast.fire({
+                            icon: 'success',
+                            title: message
+                        });
+
+                    } else if (category === 'error' || category === 'danger') {
+
+                        Toast.fire({
+                            icon: 'error',
+                            title: message
+                        });
+
+                    }
+
+                });
+
+            }
+
+        });
+
+    </script>
+
 </body>
 </html>
-<script>
-    // SweetAlert Toast configuration
-    const Toast = Swal.mixin({
-        toast: true,
-        position: 'top-end',
-        showConfirmButton: false,
-        timer: 3000
-    });   
-
-    // Read flash messages from hidden div and show as SweetAlert toasts
-    document.addEventListener('DOMContentLoaded', function() {
-        const flashContainer = document.getElementById('flash-messages');
-        if (flashContainer) {
-            const messages = flashContainer.querySelectorAll('span');
-            messages.forEach(function(span) {
-                const category = span.getAttribute('data-category');
-                const message = span.textContent;
-                
-                if (category === 'success') {
-                    Toast.fire({
-                        icon: 'success',
-                        title: message
-                    });
-                } else if (category === 'error' || category === 'danger') {
-                    Toast.fire({
-                        icon: 'error',
-                        title: message
-                    });
-                }
-            });
-        }
-    });
-</script>
